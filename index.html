@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEVO · Семейный экспресс</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== ГЛОБАЛЬНЫЕ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: #f5f2ed;
+            color: #2d3a45;
+            line-height: 1.7;
+            font-weight: 300;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #1e2a36;
+        }
+
+        a {
+            color: #1e2a36;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(30, 42, 54, 0.12);
+            transition: border-color 0.2s;
+        }
+
+        a:hover {
+            border-bottom-color: #1e2a36;
+        }
+
+        .section {
+            padding: 48px 0 56px;
+            border-bottom: 1px solid #e2dcd4;
+            background: #f5f2ed;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(26px, 3.5vw, 38px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1e2a36;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: #2d3a45;
+            max-width: 760px;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        /* ===== ХЕДЕР ===== */
+        .header {
+            background: #f5f2ed;
+            padding: 18px 0;
+            border-bottom: 1px solid #d6cfc6;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(6px);
+            background: rgba(245, 242, 237, 0.94);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 22px;
+            color: #1e2a36;
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo span {
+            font-weight: 300;
+            color: #6e7d8b;
+            font-size: 18px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            color: #4a5a68;
+            padding: 6px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn:hover {
+            color: #1e2a36;
+            background: rgba(30, 42, 54, 0.04);
+        }
+
+        .tab-btn.active {
+            color: #1e2a36;
+            border-bottom-color: #1e2a36;
+            background: rgba(30, 42, 54, 0.04);
+        }
+
+        .btn-login {
+            background: #1e2a36;
+            color: #f5f2ed !important;
+            padding: 6px 20px;
+            border-radius: 4px;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-login:hover {
+            background: #2d3a45;
+        }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero {
+            background: #f5f2ed;
+            padding: 48px 0 32px;
+            border-bottom: 1px solid #d6cfc6;
+        }
+
+        .hero-date {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #6e7d8b;
+            font-weight: 400;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1.05;
+            margin: 8px 0 16px;
+            color: #1e2a36;
+        }
+
+        .hero p {
+            font-size: clamp(17px, 2vw, 21px);
+            max-width: 720px;
+            color: #2d3a45;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 28px 0 32px;
+            padding-top: 20px;
+            border-top: 1px solid #d6cfc6;
+        }
+
+        .stat-item {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e2a36;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6e7d8b;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: #1e2a36;
+            color: #f5f2ed;
+            padding: 12px 40px;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 17px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: none;
+        }
+
+        .btn-primary:hover {
+            background: #2d3a45;
+            border-bottom: none;
+        }
+
+        /* ===== КАРТОЧКИ ===== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .card {
+            background: #fcfaf7;
+            padding: 24px 28px;
+            border: 1px solid #e2dcd4;
+            transition: border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: #c5bbb0;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1e2a36;
+        }
+
+        .card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .card p, .card li {
+            font-size: 16px;
+            color: #2d3a45;
+            line-height: 1.7;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            padding: 3px 0 3px 20px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #6e7d8b;
+        }
+
+        /* ===== ПРОГРАММА ===== */
+        .program-day {
+            background: #fcfaf7;
+            padding: 20px 26px;
+            border: 1px solid #e2dcd4;
+            margin-bottom: 14px;
+        }
+
+        .program-day h3 {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 2px;
+            color: #1e2a36;
+        }
+
+        .program-day .time {
+            font-size: 14px;
+            color: #6e7d8b;
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .program-day ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px 24px;
+        }
+
+        .program-day ul li {
+            padding: 4px 0 4px 20px;
+            position: relative;
+            font-size: 16px;
+        }
+
+        .program-day ul li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #1e2a36;
+            font-weight: 700;
+        }
+
+        .program-day .badge {
+            display: inline-block;
+            background: #1e2a36;
+            color: #f5f2ed;
+            font-size: 11px;
+            padding: 2px 12px;
+            border-radius: 2px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .program-day ul {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== СПИСКИ ===== */
+        .list-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 40px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .list-two-col li {
+            padding: 5px 0 5px 24px;
+            position: relative;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(214, 207, 198, 0.3);
+        }
+
+        .list-two-col li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #6e7d8b;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .list-two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== FAQ ===== */
+        .faq-item {
+            border-bottom: 1px solid #e2dcd4;
+            padding: 18px 0;
+        }
+
+        .faq-item:first-of-type {
+            border-top: 1px solid #e2dcd4;
+        }
+
+        .faq-question {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            color: #1e2a36;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .faq-answer {
+            font-size: 16px;
+            color: #2d3a45;
+            line-height: 1.7;
+        }
+
+        /* ===== СОВЕТЫ ===== */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 40px;
+        }
+
+        .tip-item {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(214, 207, 198, 0.3);
+        }
+
+        .tip-item h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e2a36;
+            margin-bottom: 2px;
+        }
+
+        .tip-item p {
+            font-size: 16px;
+            color: #2d3a45;
+        }
+
+        @media (max-width: 600px) {
+            .tips-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            background: #ece7e0;
+            padding: 32px 0;
+            border-top: 1px solid #d6cfc6;
+            color: #2d3a45;
+            font-size: 14px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer .logo {
+            font-size: 17px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            border-bottom: none;
+            color: #2d3a45;
+        }
+
+        .footer-links a:hover {
+            border-bottom: 1px solid #2d3a45;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .nav-tabs {
+                gap: 4px;
+                justify-content: center;
+            }
+
+            .tab-btn {
+                font-size: 13px;
+                padding: 4px 12px;
+            }
+
+            .section {
+                padding: 32px 0 40px;
+            }
+
+            .container {
+                padding: 0 18px;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tab-btn {
+                font-size: 12px;
+                padding: 3px 10px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .stat-number {
+                font-size: 26px;
+            }
+
+            .program-day {
+                padding: 16px 18px;
+            }
+
+            .program-day ul li {
+                font-size: 15px;
+            }
+
+            .card {
+                padding: 18px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ХЕДЕР ===== -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                ELEVO <span>· Семейный экспресс</span>
+            </div>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="tab-glavnaya">Главная</button>
+                <button class="tab-btn" data-tab="tab-o-proekte">О проекте</button>
+                <button class="tab-btn" data-tab="tab-programma">Программа</button>
+                <button class="tab-btn" data-tab="tab-gosti">Гости</button>
+                <button class="tab-btn" data-tab="tab-faq">Вопросы</button>
+                <button class="tab-btn" data-tab="tab-sovety">Советы</button>
+                <button class="btn-login">Войти →</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== ГЛАВНАЯ (ГЕРОЙ) ===== -->
+    <section class="hero" id="tab-glavnaya">
+        <div class="container">
+            <div class="hero-date">РЖД · Август 2026</div>
+            <h1>Семейный экспресс</h1>
+            <p>Приглашаем семьи работников РЖД с детьми 14–17 лет провести 4 незабываемых дня на базе отдыха «Солнечный Бор-2».</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">семей-победителей</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">смены по 25 семей</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">дня приключений</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">дней на отбор</div>
+                </div>
+            </div>
+            <a href="#" class="btn-primary">Стать участником →</a>
+        </div>
+    </section>
+
+    <!-- ===== ВКЛАДКА: О ПРОЕКТЕ ===== -->
+    <section class="section active" id="tab-o-proekte">
+        <div class="container">
+            <h2 class="section-title">Кто мы и зачем это делаем</h2>
+            <p class="section-subtitle">Мы — команда РЖД, которая верит, что семья — это главный локомотив в жизни каждого человека. Мы создаём пространство, где поколения могут встретиться, услышать друг друга и стать по-настоящему единым целым.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Сплочение</h3>
+                    <p>Мы помогаем семьям найти общий язык через игру и совместные испытания. Наши тренинги строятся так, чтобы каждый участник — и ребёнок, и родитель — мог проявить себя и почувствовать свою важность для команды. Мы учим договариваться, слушать и уступать, но при этом отстаивать своё мнение.</p>
+                </div>
+                <div class="card">
+                    <h3>Развитие</h3>
+                    <p>Дети учатся самостоятельности, ответственности и принятию решений, а родители — доверять своим детям и отпускать их в безопасное взросление. Мы создаём ситуации, где подростки могут показать свои сильные стороны, а родители — увидеть в них взрослеющих личностей.</p>
+                </div>
+                <div class="card">
+                    <h3>Вдохновение</h3>
+                    <p>Мы даём эмоции, которые остаются с вами на всю жизнь. Яркие выступления, неожиданные встречи, общие победы и преодоления — всё это становится топливом, которое согревает семью ещё долгие годы после фестиваля.</p>
+                </div>
+            </div>
+
+            <div style="margin-top:40px;">
+                <h3 style="font-size:22px; font-weight:700; margin-bottom:12px;">Почему именно Семейный экспресс</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Уникальная концепция</h4>
+                        <p>Весь фестиваль построен как путешествие на поезде. Каждый день — новая станция, новый город, новые испытания. Мы не просто даём готовую программу — мы создаём историю, в которой ваша семья становится главным героем. Вы — пассажиры уникального маршрута, где каждый вагон — это отдельный мир с своими правилами и сюрпризами.</p>
+                        <p style="margin-top:10px;">Каждая станция символизирует этап в жизни семьи: знакомство, доверие, приключение и финал, который становится новым началом. Мы продумали сценарий так, чтобы в нём было место и для смеха, и для серьёзных разговоров, и для неожиданных открытий.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Связь с профессией</h4>
+                        <p>РЖД — это не просто работа. Это огромная семья, объединённая общими ценностями: надёжность, забота, движение вперёд. Мы показываем, что эти ценности живут не только на железной дороге, но и в каждом доме. В профессии железнодорожника заложена метафора: мы соединяем города и людей, мы несём ответственность за тех, кто в пути, мы движемся вперёд несмотря ни на что.</p>
+                        <p style="margin-top:10px;">Мы хотим, чтобы семьи наших сотрудников ощутили гордость за профессию, которая даёт им возможность не только обеспечивать жизнь страны, но и строить крепкие семейные отношения.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:40px;">
+                <h3 style="font-size:22px; font-weight:700; margin-bottom:16px;">Наши ценности</h3>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Доверие</h4>
+                        <p>Мы верим друг другу и создаём безопасную среду для каждого участника. Доверие — основа любых крепких отношений, и мы строим все активности так, чтобы каждый чувствовал себя защищённым и понятым. В программе нет места осуждению или соревнованию «кто лучше» — только взаимопомощь и совместное преодоление.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Уважение</h4>
+                        <p>Мы ценим каждое поколение, каждый голос и каждую историю. На фестивале нет деления на «главных» и «второстепенных» — все участники равны. Мы уважаем мнение каждого члена семьи, даже самого младшего. Учим детей уважать старших, а старших — слышать младших.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Движение</h4>
+                        <p>Мы не стоим на месте — мы развиваемся, учимся и растем вместе. «Семейный экспресс» — это не статичное мероприятие, а живой процесс, который меняется и совершенствуется каждый год. Мы не боимся пробовать новое, экспериментировать и учиться на своих ошибках.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ВКЛАДКА: ПРОГРАММА ===== -->
+    <section class="section" id="tab-programma">
+        <div class="container">
+            <h2 class="section-title">Что мы будем делать</h2>
+            <p class="section-subtitle">Каждый день фестиваля — новая станция. Мы продумали каждый час, чтобы вы получили максимум впечатлений.</p>
+
+            <div class="program-day">
+                <h3>День 1 · Станция «Знакомство»</h3>
+                <span class="time">Заезд до 16:00</span>
+                <ul>
+                    <li>Заселение в уютные домики. Вас встретят аниматоры, помогут с багажом и проведут экскурсию по территории.</li>
+                    <li>Командные тренинги и интерактивы. Весёлые игры на знакомство, которые быстро растопят лёд.</li>
+                    <li>Торжественное открытие фестиваля. Яркое шоу, приветствие организаторов и символический ритуал отправления.</li>
+                    <li>Вечер знакомств у костра. Живая музыка, песни под гитару, тёплые разговоры в уютной атмосфере.</li>
+                </ul>
+            </div>
+
+            <div class="program-day">
+                <h3>День 2 · Станция «Доверие»</h3>
+                <ul>
+                    <li>Зарядка с олимпийским чемпионом <span class="badge">★ звезда</span>. Бодрое утро, урок мотивации и дисциплины от звёздного спортсмена.</li>
+                    <li>Станции на доверие и понимание. Задания, требующие полного доверия к партнёру: лабиринты, балансирование.</li>
+                    <li>Кулинарный батл: дети против родителей. Весёлое соревнование, кто приготовит самое вкусное блюдо из ограниченного набора продуктов.</li>
+                    <li>Дискотека (детская и взрослая). Две площадки: детская с аниматорами и взрослая с ретро-хитами.</li>
+                    <li>Киносеанс под открытым небом <span class="badge">кино</span>. Семейный фильм на большом экране под звёздами.</li>
+                </ul>
+            </div>
+
+            <div class="program-day">
+                <h3>День 3 · Станция «Приключение»</h3>
+                <ul>
+                    <li>Зарядка с олимпийским чемпионом <span class="badge">★ звезда</span>. Второй день подряд — комплекс на координацию и выносливость.</li>
+                    <li>Поход в стиле Форта Боярд. Квест-игра на всей территории: более 10 этапов, от переправ до поиска сокровищ.</li>
+                    <li>Мастер-классы от комиков <span class="badge">юмор</span>. Уроки импровизации и стендапа для всей семьи.</li>
+                    <li>Костер с подведением итогов. Обсуждаем день, делимся яркими моментами, вручаем символические награды.</li>
+                    <li>Концерт от семей. Каждая семья готовит номер: песня, стихи, сценка или танец. Атмосфера добра и поддержки.</li>
+                </ul>
+            </div>
+
+            <div class="program-day">
+                <h3>День 4 · Станция «Финал»</h3>
+                <ul>
+                    <li>Торжественное закрытие. Подводим итоги фестиваля, благодарим каждую семью за участие и энергию.</li>
+                    <li>Вручение подарков и сертификатов. Памятные сувениры, фотокниги, полезные призы от партнёров.</li>
+                    <li>Фотосессия на память. Профессиональный фотограф делает семейные портреты и групповые снимки.</li>
+                    <li>Выступление хедлайнера <span class="badge">★ звезда</span>. Яркое шоу, которое станет кульминацией фестиваля.</li>
+                    <li>Прощальный киносеанс <span class="badge">кино</span>. Финальный фильм, который объединит всех участников.</li>
+                </ul>
+            </div>
+
+            <p style="margin-top:20px; font-weight:600; color:#1e2a36; border-top:1px solid #e2dcd4; padding-top:20px;">Важно! Приезжайте в едином семейном стиле — придумайте свои шарфы, футболки или значки.</p>
+        </div>
+    </section>
+
+    <!-- ===== ВКЛАДКА: ГОСТИ ===== -->
+    <section class="section" id="tab-gosti">
+        <div class="container">
+            <h2 class="section-title">Наши специальные гости</h2>
+
+            <div style="margin-bottom:40px;">
+                <div class="card" style="border-left:6px solid #1e2a36;">
+                    <h3 style="font-size:24px;">Олимпийские чемпионы</h3>
+                    <p style="font-size:17px;">Каждое утро мы начинаем с зарядки с действующими олимпийскими чемпионами. Это уникальная возможность не просто сделать разминку, а пообщаться с людьми, которые достигли вершин в спорте и жизни.</p>
+                    <p style="font-size:17px; margin-top:10px;">Их имена мы объявим ближе к фестивалю, но уже сейчас можем сказать: это звёзды мирового уровня, которые будут рады поделиться своим опытом и энергией. Чемпионы проведут не только зарядку, но и мотивационные мастер-классы, где расскажут о пути к успеху, о том, как преодолевать трудности и сохранять командный дух.</p>
+                    <p style="font-size:17px; margin-top:10px;">Следите за новостями в наших официальных каналах — мы объявим состав участников отдельным постом.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Стендап-комики</h3>
+                    <p>Вечером вас ждёт выступление профессиональных стендап-комиков. Мы пригласили резидентов популярных юмористических проектов, которые подготовили специальную программу для семейной аудитории.</p>
+                    <p style="margin-top:10px;">Это будет добрый, интеллигентный юмор без пошлостей и мата — смешно и детям, и родителям. Комики расскажут забавные истории о семейной жизни, воспитании детей и взаимоотношениях поколений.</p>
+                    <p style="margin-top:10px;">Также комики проведут мастер-классы по импровизации и стендапу — вы сможете попробовать себя в роли юмориста и узнать секреты сценического мастерства.</p>
+                </div>
+                <div class="card">
+                    <h3>Хедлайнер фестиваля</h3>
+                    <p>На закрытии фестиваля выступит известный российский артист, чьё творчество знакомо и любимо несколькими поколениями. Его имя станет известно позже, но мы обещаем: это будет яркое, масштабное шоу, которое запомнится всей семье надолго.</p>
+                    <p style="margin-top:10px;">Мы тщательно выбираем артиста, который сможет объединить разные поколения: и взрослых, и подростков. Выступление станет кульминацией фестиваля и подарит каждому участнику незабываемые эмоции.</p>
+                    <p style="margin-top:10px;">Следите за новостями — мы объявим имя хедлайнера в ближайшее время в наших официальных каналах.</p>
+                    <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap;">
+                        <span style="background:#1e2a36; color:#f5f2ed; padding:2px 14px; font-size:13px; border-radius:2px;">Скоро</span>
+                        <span style="background:#e2dcd4; color:#1e2a36; padding:2px 14px; font-size:13px; border-radius:2px;">Звёздный гость</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ВКЛАДКА: ВОПРОСЫ ===== -->
+    <section class="section" id="tab-faq">
+        <div class="container">
+            <h2 class="section-title">Ответы на частые вопросы</h2>
+            <p class="section-subtitle">Мы собрали самые частые вопросы и подробно ответили на каждый.</p>
+
+            <div class="faq-item">
+                <span class="faq-question">Кто может участвовать?</span>
+                <div class="faq-answer">Семьи работников РЖД с детьми в возрасте от 14 до 17 лет включительно. Приветствуются бабушки, дедушки и другие близкие родственники — мы рады всем поколениям. Главное, чтобы в семье был хотя бы один ребёнок указанного возраста. Вы можете участвовать всей семьёй, даже если ваши дети старше или младше, но в отборе участвует ребёнок 14–17 лет.</div>
+            </div>
+
+            <div class="faq-item">
+                <span class="faq-question">Сколько стоит участие?</span>
+                <div class="faq-answer">Участие абсолютно бесплатное для всех членов семьи. РЖД полностью оплачивает проживание в комфортабельных номерах на 4 дня, пятиразовое питание, все активности, мастер-классы, выступления артистов и трансфер от места сбора до базы отдыха и обратно. Вам нужно только добраться до точки сбора.</div>
+            </div>
+
+            <div class="faq-item">
+                <span class="faq-question">Где будет проходить фестиваль?</span>
+                <div class="faq-answer">На базе отдыха «Солнечный Бор-2» — живописное место в сосновом лесу, с чистым воздухом и развитой инфраструктурой. База находится в экологически чистом районе, вдали от города. На территории есть всё необходимое: уютные домики, столовая, спортивные площадки, пляж, сцена и костровище.</div>
+            </div>
+
+            <div class="faq-item">
+                <span class="faq-question">Как попасть на фестиваль?</span>
+                <div class="faq-answer">Подайте заявку на официальном сайте РЖД и выполните 4 этапа транспортного квеста. У вас есть ровно 10 дней на прохождение. После выполнения всех заданий жюри выберет 50 семей-победителей, которые получат приглашения на фестиваль. Отбор проходит открыто и прозрачно.</div>
+            </div>
+
+            <div class="faq-item">
+                <span class="faq-question">Когда будут известны результаты?</span>
+                <div class="faq-answer">Мы объявим имена победителей за 2 недели до начала фестиваля. Результаты придут на указанную почту и будут опубликованы на официальном сайте. Также мы свяжемся с победителями по телефону для подтверждения.</div>
+            </div>
+
+            <div class="faq-item">
+                <span class="faq-question">Кто будет выступать на закрытии?</span>
+                <div class="faq-answer">Имя хедлайнера мы держим в секрете до последнего момента. Это будет известный российский артист, который понравится и детям, и родителям. Мы обещаем яркое шоу с красивыми декорациями и отличным звуком.</div>
+            </div>
+
+            <div class="faq-item">
+                <span class="faq-question">Нужно ли привозить свои продукты?</span>
+                <div class="faq-answer">Нет. Мы обеспечиваем пятиразовое питание. Меню разработано профессиональными поварами с учётом вкусов и детей, и взрослых. При наличии диетических особенностей вы можете сообщить нам заранее.</div>
+            </div>
+
+            <div class="faq-item">
+                <span class="faq-question">Можно ли приехать с несколькими детьми?</span>
+                <div class="faq-answer">Да, если все дети в заявленном возрастном диапазоне (14–17 лет). В заявке укажите каждого ребёнка. Если дети разного возраста, мы решим этот вопрос индивидуально.</div>
+            </div>
+
+            <div class="faq-item">
+                <span class="faq-question">Что делать, если ребёнок стесняется?</span>
+                <div class="faq-answer">У нас работают профессиональные педагоги и аниматоры, которые помогают включиться в процесс постепенно, без давления. Мы не заставляем участвовать во всём — вы можете присоединяться к тому, что нравится.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ВКЛАДКА: СОВЕТЫ ===== -->
+    <section class="section" id="tab-sovety">
+        <div class="container">
+            <h2 class="section-title">Советы от организаторов</h2>
+            <p class="section-subtitle">Мы подготовили рекомендации, которые помогут вам получить максимум удовольствия от фестиваля.</p>
+
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <h4>Говорите друг с другом</h4>
+                    <p>Фестиваль — это возможность услышать и понять друг друга. Задавайте открытые вопросы, делитесь мыслями и чувствами. Используйте это время, чтобы обсудить то, на что не хватает времени в будничной суете.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>Будьте открытыми</h4>
+                    <p>Новые знакомства и впечатления — главное богатство. Улыбайтесь, знакомьтесь с другими семьями, участвуйте в общих активностях. Не бойтесь показаться смешными — все приехали за хорошим настроением.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>Отключите гаджеты</h4>
+                    <p>Посвятите эти дни семье. Телефоны подождут. Включите их только для фото. Погружение в реальное общение даёт совершенно иной уровень энергии и близости.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>Подготовьтесь заранее</h4>
+                    <p>Продумайте семейный стиль, возьмите удобную обувь и фотоаппарат. Проверьте прогноз погоды. Лучше взять лишнее, чем потом жалеть.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>Доверяйте друг другу</h4>
+                    <p>На станциях доверия важно слушать и слышать. Поддерживайте друг друга, даже если что-то не получается. Ошибки — это часть игры и жизни.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>Наслаждайтесь моментом</h4>
+                    <p>Не гонитесь за идеальным результатом — главное, что вы вместе. Получайте удовольствие от каждого часа, проведённого на фестивале.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>Участвуйте во всём</h4>
+                    <p>Даже если кажется, что это не ваше. Иногда самые яркие открытия случаются там, где их не ждёшь. Попробуйте новое — это того стоит.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>Захватите настольные игры</h4>
+                    <p>Вечерами можно играть всей семьёй в компании новых друзей. Это отличный способ провести время и лучше узнать друг друга.</p>
+                </div>
+            </div>
+
+            <div style="margin-top:40px;">
+                <h3 style="font-size:22px; font-weight:700; margin-bottom:16px;">Чек-лист подготовки</h3>
+                <ul class="list-two-col">
+                    <li>Подать заявку на отбор</li>
+                    <li>Выполнить все обязательные задания</li>
+                    <li>Выбрать дополнительные задания</li>
+                    <li>Дождаться подтверждения</li>
+                    <li>Собрать чемоданы</li>
+                    <li>Придумать семейный стиль</li>
+                    <li>Зарядить фотоаппарат</li>
+                    <li>Приехать до 16:00 в день заезда</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ФУТЕР ===== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="logo">
+                ELEVO <span>· Семейный экспресс</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Политика</a>
+                <a href="#">Контакты</a>
+                <a href="#">Сайт РЖД</a>
+            </div>
+            <div style="font-size:13px; color:#6e7d8b;">
+                © 2026 РЖД · Все права защищены
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== СКРИПТ ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const sections = {
+                'tab-glavnaya': document.getElementById('tab-glavnaya'),
+                'tab-o-proekte': document.getElementById('tab-o-proekte'),
+                'tab-programma': document.getElementById('tab-programma'),
+                'tab-gosti': document.getElementById('tab-gosti'),
+                'tab-faq': document.getElementById('tab-faq'),
+                'tab-sovety': document.getElementById('tab-sovety')
+            };
+
+            // Функция переключения
+            function switchTab(tabId) {
+                // Скрыть все секции
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                // Показать нужную
+                if (sections[tabId]) {
+                    sections[tabId].classList.add('active');
+                }
+                // Обновить кнопки
+                tabs.forEach(btn => btn.classList.remove('active'));
+                document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+                // Скролл к началу секции
+                if (sections[tabId]) {
+                    sections[tabId].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+
+            // Обработчики на вкладки
+            tabs.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const tabId = this.getAttribute('data-tab');
+                    if (tabId) {
+                        switchTab(tabId);
+                    }
+                });
+            });
+
+            // По умолчанию показываем Главную (герой), а не секцию
+            // Скрываем все секции, кроме "о проекте" (или любой другой)
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            // Но герой всегда виден, он не в .section
+            // Показываем "О проекте" по умолчанию
+            if (sections['tab-o-proekte']) {
+                sections['tab-o-proekte'].classList.add('active');
+            }
+            // Активируем соответствующую кнопку
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            const defaultBtn = document.querySelector('.tab-btn[data-tab="tab-o-proekte"]');
+            if (defaultBtn) defaultBtn.classList.add('active');
+        });
+    </script>
+
+</body>
+</html>
